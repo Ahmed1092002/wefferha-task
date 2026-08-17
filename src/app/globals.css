@@ -22,13 +22,55 @@
 * { border-color: rgb(var(--line)); }
 html { scroll-behavior: smooth; }
 body { min-height: 100vh; background: rgb(var(--background)); color: rgb(var(--foreground)); }
-.wave-field {
+.footer-night { background: #080f19; }
+.footer-stars {
+  opacity: .32;
   background-image:
-    radial-gradient(ellipse at 25% 50%, rgba(49, 91, 126, .45), transparent 36%),
-    radial-gradient(ellipse at 78% 58%, rgba(50, 86, 112, .4), transparent 34%),
-    repeating-radial-gradient(ellipse at 50% 100%, transparent 0 13px, rgba(111, 151, 181, .16) 14px 15px, transparent 16px 26px);
-  filter: blur(.2px);
+    radial-gradient(circle, rgba(103, 145, 178, .7) 0 1px, transparent 1.5px),
+    radial-gradient(circle, rgba(103, 145, 178, .45) 0 1px, transparent 1.5px);
+  background-position: 0 0, 47px 61px;
+  background-size: 132px 109px, 181px 157px;
+  mask-image: linear-gradient(to bottom, transparent 5%, #000 35%, #000 85%, transparent);
 }
+.footer-wave {
+  height: 420px;
+  opacity: .52;
+  background-image:
+    repeating-radial-gradient(ellipse at 50% 116%, transparent 0 19px, rgba(72, 111, 143, .22) 20px 21px, transparent 22px 40px),
+    radial-gradient(ellipse at 20% 75%, rgba(44, 78, 106, .35), transparent 46%),
+    radial-gradient(ellipse at 80% 70%, rgba(40, 72, 99, .32), transparent 44%);
+  filter: blur(.25px);
+}
+.footer-wave-top { transform: translateY(47%); }
+.footer-wave-bottom { transform: translateY(-35%) rotate(180deg); opacity: .27; }
+.device-card { box-shadow: 0 30px 70px rgba(0, 0, 0, .38), inset 0 0 0 1px rgba(255, 255, 255, .03); }
+.mothmer-mark { position: relative; display: inline-block; width: 48px; height: 48px; }
+.mothmer-mark::before,
+.mothmer-mark::after,
+.mothmer-mark i {
+  content: "";
+  position: absolute;
+  border: 6px solid #ff754b;
+  border-radius: 999px;
+  border-left-color: transparent;
+}
+.mothmer-mark::before { inset: 0; transform: rotate(-18deg); }
+.mothmer-mark::after { inset: 10px; border-width: 5px; transform: rotate(30deg); }
+.mothmer-mark i { inset: 19px; border-width: 4px; transform: rotate(70deg); }
+.store-badge {
+  display: flex;
+  min-width: 184px;
+  align-items: center;
+  gap: 10px;
+  border-radius: 7px;
+  background: #fff;
+  padding: 9px 14px;
+  color: #0a111b;
+  line-height: 1;
+}
+.store-badge span:last-child { display: grid; gap: 4px; }
+.store-badge small { font-size: 10px; font-weight: 700; }
+.store-badge b { font-size: 20px; letter-spacing: -.5px; }
 ::selection { background: rgb(var(--primary) / .22); }
 .scrollbar-hide { scrollbar-width: none; }
 .scrollbar-hide::-webkit-scrollbar { display: none; }
