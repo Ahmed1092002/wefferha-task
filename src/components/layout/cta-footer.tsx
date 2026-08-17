@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowUp, ChevronDown, Facebook, Instagram, Music2, Play, Youtube } from "lucide-react";
 import { usePreferences } from "@/components/providers/preferences-provider";
+import { BrandLogo } from "@/components/brand-logo";
 import { getLocalizedValue } from "@/lib/i18n";
 import type { SiteConfig } from "@/types";
 
@@ -100,7 +101,7 @@ export function Footer({ config }: { config: SiteConfig }) {
 function BrandBlock({ config, locale }: { config: SiteConfig; locale: "ar" | "en" }) {
   return (
     <div className="max-w-xl lg:justify-self-start">
-      <div className="flex items-center gap-3 text-3xl font-black">{config.brand.latinName}<span className="mothmer-mark" aria-hidden="true"><i /></span></div>
+      <BrandLogo className="w-[180px]" inverse />
       <p className="mt-7 max-w-lg text-lg leading-9 text-white/85">{getLocalizedValue(config.footer.description, locale)}</p>
       <div className="mt-8 flex items-center gap-4">{config.footer.socials.map((social) => { const Icon = socialIcons[social.key as keyof typeof socialIcons] ?? Music2; return <a aria-label={social.key} key={social.key} href={social.url} className="grid size-9 place-items-center text-white transition hover:-translate-y-0.5 hover:text-[#ff754b]"><Icon size={21} /></a>; })}</div>
     </div>

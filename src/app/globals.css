@@ -45,19 +45,6 @@ body { min-height: 100vh; background: rgb(var(--background)); color: rgb(var(--f
 .footer-wave-top { transform: translateY(47%); }
 .footer-wave-bottom { transform: translateY(-35%) rotate(180deg); opacity: .27; }
 .device-card { box-shadow: 0 30px 70px rgba(0, 0, 0, .38), inset 0 0 0 1px rgba(255, 255, 255, .03); }
-.mothmer-mark { position: relative; display: inline-block; width: 48px; height: 48px; }
-.mothmer-mark::before,
-.mothmer-mark::after,
-.mothmer-mark i {
-  content: "";
-  position: absolute;
-  border: 6px solid #ff754b;
-  border-radius: 999px;
-  border-left-color: transparent;
-}
-.mothmer-mark::before { inset: 0; transform: rotate(-18deg); }
-.mothmer-mark::after { inset: 10px; border-width: 5px; transform: rotate(30deg); }
-.mothmer-mark i { inset: 19px; border-width: 4px; transform: rotate(70deg); }
 .store-badge {
   display: flex;
   min-width: 184px;
