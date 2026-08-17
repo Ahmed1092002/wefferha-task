@@ -116,7 +116,7 @@ export function VideoSection({ ad, actions }: { ad: Ad; actions: ReactNode }) {
           </h1>
           {actions}
         </div>
-        <p className="mt-4 text-end text-[15px] leading-7 text-muted">
+        <p className="mt-4 text-start text-[15px] leading-7 text-muted">
           {getLocalizedValue(ad.description, locale)}
         </p>
       </div>

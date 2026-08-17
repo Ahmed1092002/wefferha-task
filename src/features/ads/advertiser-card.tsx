@@ -19,19 +19,17 @@ export function AdvertiserCard({ brand }: { brand: Brand }) {
               width={32}
               height={32}
               className="size-8 rounded-full object-cover"
-              />
-              <span>{getLocalizedValue(brand.name, locale)}</span>
+            />
+            <span>{getLocalizedValue(brand.name, locale)}</span>
           </span>
         </div>
         <p className="text-end text-[15px] leading-7 text-muted">
-          {getLocalizedValue(brand.description, locale)}{" "}
           {getLocalizedValue(brand.description, locale)}
         </p>
       </div>
       <div className="mt-4 flex items-center justify-between gap-3">
         <a
           href={brand.website}
-          
           target="_blank"
           rel="noreferrer"
           className="inline-flex shrink-0 items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold text-white transition hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"

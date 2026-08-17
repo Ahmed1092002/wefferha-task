@@ -1,8 +1,7 @@
 import { apiRequest, apiRequestWithMeta } from "./client";
-import type { ActionResult, Ad, Brand, Category, Offer, SiteConfig } from "@/types";
+import type { ActionResult, Ad, Brand, Offer, SiteConfig } from "@/types";
 
 export const getConfig = (query = "") => apiRequest<SiteConfig>(`/api/config${query}`);
-export const getCategories = (query = "") => apiRequest<Category[]>(`/api/categories${query}`);
 export const getAd = (id: string, query = "") => apiRequest<Ad>(`/api/ads/${id}${query}`);
 export const getBrand = (id: string, query = "") => apiRequest<Brand>(`/api/brands/${id}${query}`);
 export const getOffers = (adId: string, query: string) => apiRequestWithMeta<Offer[]>(`/api/ads/${adId}/offers${query}`);
