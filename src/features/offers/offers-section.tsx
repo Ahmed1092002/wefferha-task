@@ -45,6 +45,7 @@ export function SearchInput({ value, onChange }: SearchInputProps) {
 export function OfferCard({ offer }: { offer: Offer }) {
   const { locale } = usePreferences();
   const t = ui[locale];
+  const [supported, setSupported] = useState(false);
 
   return (
     <article className="flex min-h-[74px] items-center justify-between gap-4 border-t border-line px-4 first:border-t-0 sm:px-6">
@@ -72,9 +73,14 @@ export function OfferCard({ offer }: { offer: Offer }) {
           </div>
         </div>
       </div>
-      <button className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#e8e8e8] px-5 py-2.5 text-xs font-bold text-black transition hover:bg-primary hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
-        <ThumbsUp size={16} aria-hidden="true" />
-        {t.support}
+      <button
+        type="button"
+        aria-pressed={supported}
+        onClick={() => setSupported((current) => !current)}
+        className={`inline-flex shrink-0 items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${supported ? "bg-primary text-white" : "bg-[#e8e8e8] text-black hover:bg-primary hover:text-white"}`}
+      >
+        <ThumbsUp size={16} aria-hidden="true" className={supported ? "fill-white" : ""} />
+        {supported ? t.supported : t.support}
       </button>
     </article>
   );
@@ -82,9 +88,9 @@ export function OfferCard({ offer }: { offer: Offer }) {
 
 function OffersSkeleton() {
   return (
-    <div className="space-y-2 rounded-[24px] bg-surface p-4">
+    <div className="space-y-2 py-2">
       {Array.from({ length: 3 }, (_, index) => (
-        <LoadingSkeleton key={index} className="h-16" />
+        <LoadingSkeleton key={index} className="h-16" showLabel={index === 0} />
       ))}
     </div>
   );
@@ -126,39 +132,27 @@ export function OffersSection({ adId }: { adId: string }) {
     };
   }, [adId, debouncedQuery, retryCount]);
 
-  let content;
-  if (loading) content = <OffersSkeleton />;
-  else if (error)
-    content = <ErrorState retry={() => setRetryCount((count) => count + 1)} />;
-  else if (!offers?.length) content = <EmptyState />;
-  else {
-    content = (
+  let listContent;
+  if (loading) listContent = <OffersSkeleton />;
+  else if (error) listContent = <ErrorState retry={() => setRetryCount((count) => count + 1)} />;
+  else if (!offers?.length) listContent = <EmptyState />;
+  else listContent = <div>{offers.map((offer) => <OfferCard key={offer.id} offer={offer} />)}</div>;
+
+  return (
+    <section
+      className="py-10 lg:me-auto lg:w-[calc(100%-464px)]"
+      aria-labelledby="offers-title"
+    >
       <div className="overflow-hidden rounded-[24px] bg-surface px-5 py-5 shadow-[0_8px_24px_rgba(15,23,42,.07)]">
         <div className="mb-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-          <h2
-            id="offers-title"
-            className="inline-flex items-center justify-end gap-2 text-xl font-black"
-          >
+          <h2 id="offers-title" className="inline-flex items-center justify-start gap-2 text-xl font-black">
             {t.offers}
             <Sparkles size={20} aria-hidden="true" className="text-primary" />
           </h2>
           <SearchInput value={query} onChange={setQuery} />
         </div>
-        <div>
-          {offers.map((offer) => (
-            <OfferCard key={offer.id} offer={offer} />
-          ))}
-        </div>
+        {listContent}
       </div>
-    );
-  }
-
-  return (
-    <section
-      className="py-10 lg:me-auto lg:w-[calc(100%-464px)]"
-      aria-label={t.offers}
-    >
-      {content}
     </section>
   );
 }

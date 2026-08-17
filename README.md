@@ -14,6 +14,25 @@ npm run dev
 
 Open `http://localhost:3000`. The API URL defaults to `https://mock-api-plum.vercel.app`, so `.env.local` is optional.
 
+## Features
+
+- Responsive ad-details layout based on Figma node `1:377`.
+- Live ad, advertiser, offers, similar ads, CTA, navigation, and footer data.
+- Debounced influencer search with independent loading, error, retry, and empty states.
+- Optimistic like/save interactions with clear success and failure feedback.
+- Share-link feedback and accessible answer-support toggles.
+- API-backed video with poster/error fallback and functional playback controls.
+- Keyboard-accessible responsive carousel and mobile navigation.
+- Arabic RTL and English LTR localization, plus persistent light/dark themes.
+
+## Language and theme
+
+Use the language and theme controls in the header. The selected values are stored in `localStorage` and applied to the root `<html>` element:
+
+- Arabic sets `lang="ar"` and `dir="rtl"`.
+- English sets `lang="en"` and `dir="ltr"`.
+- Theme follows the system preference on the first visit, then persists the user selection.
+
 ## Environment
 
 ```text
@@ -34,7 +53,6 @@ Important sections fail independently. Language and theme preferences persist in
 ## API endpoints used
 
 - `GET /api/config`
-- `GET /api/categories`
 - `GET /api/ads/ad_001`
 - `GET /api/brands/:id`
 - `GET /api/ads/ad_001/offers?limit=5`

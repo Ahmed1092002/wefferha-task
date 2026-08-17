@@ -23,7 +23,7 @@ export function AdvertiserCard({ brand }: { brand: Brand }) {
             <span>{getLocalizedValue(brand.name, locale)}</span>
           </span>
         </div>
-        <p className="text-end text-[15px] leading-7 text-muted">
+        <p className="text-start text-[15px] leading-7 text-muted">
           {getLocalizedValue(brand.description, locale)}
         </p>
       </div>

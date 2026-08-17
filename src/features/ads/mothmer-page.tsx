@@ -71,19 +71,27 @@ export function MothmerPage() {
     <div className="min-h-screen bg-background text-foreground">
       {config.data ? (
         <Header config={config.data} />
+      ) : config.error ? (
+        <div className="mx-auto max-w-6xl px-5 py-4">
+          <ErrorState retry={() => setReload((n) => n + 1)} />
+        </div>
+      ) : !config.loading ? (
+        <div className="mx-auto max-w-6xl px-5 py-4"><EmptyState /></div>
       ) : (
         <div className="h-[76px] border-b border-line">
-          <LoadingSkeleton className="mx-auto mt-4 h-11 max-w-6xl" />
+          <LoadingSkeleton className="mx-auto mt-4 h-11 max-w-6xl" showLabel />
         </div>
       )}
       <main className="mx-auto max-w-[1470px] px-5 pt-9 lg:px-0 lg:pt-9">
         {ad.loading ? (
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_432px]">
-            <LoadingSkeleton className="h-[640px]" />
-            <LoadingSkeleton className="h-72" />
+            <LoadingSkeleton className="h-[640px]" showLabel />
+            <LoadingSkeleton className="h-72" showLabel />
           </div>
-        ) : ad.error || !ad.data ? (
+        ) : ad.error ? (
           <ErrorState retry={() => setReload((n) => n + 1)} />
+        ) : !ad.data ? (
+          <EmptyState />
         ) : (
           <>
             <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_432px]">
@@ -94,9 +102,11 @@ export function MothmerPage() {
                 />
               </div>
               {brand.loading ? (
-                <LoadingSkeleton className="h-72" />
-              ) : brand.error || !brand.data ? (
+                <LoadingSkeleton className="h-72" showLabel />
+              ) : brand.error ? (
                 <ErrorState retry={() => setReload((n) => n + 1)} />
+              ) : !brand.data ? (
+                <EmptyState />
               ) : (
                 <AdvertiserCard brand={brand.data} />
               )}
@@ -105,7 +115,7 @@ export function MothmerPage() {
           </>
         )}
         {similar.loading ? (
-          <LoadingSkeleton className="mb-16 h-72" />
+          <LoadingSkeleton className="mb-16 h-72" showLabel />
         ) : similar.error ? (
           <div className="mb-16">
             <ErrorState retry={() => setReload((n) => n + 1)} />
@@ -142,8 +152,10 @@ export function MothmerPage() {
         <div className="mx-auto max-w-6xl px-5 pb-10">
           <ErrorState retry={() => setReload((n) => n + 1)} />
         </div>
+      ) : !config.loading ? (
+        <div className="mx-auto max-w-6xl px-5 pb-10"><EmptyState /></div>
       ) : (
-        <LoadingSkeleton className="h-96 rounded-none" />
+        <LoadingSkeleton className="h-96 rounded-none" showLabel />
       )}
     </div>
   );
