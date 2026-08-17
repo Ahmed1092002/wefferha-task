@@ -31,6 +31,7 @@ body { min-height: 100vh; background: rgb(var(--background)); color: rgb(var(--f
     radial-gradient(circle, rgba(103, 145, 178, .45) 0 1px, transparent 1.5px);
   background-position: 0 0, 47px 61px;
   background-size: 132px 109px, 181px 157px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 5%, #000 35%, #000 85%, transparent);
   mask-image: linear-gradient(to bottom, transparent 5%, #000 35%, #000 85%, transparent);
 }
 .footer-wave {
@@ -47,18 +48,22 @@ body { min-height: 100vh; background: rgb(var(--background)); color: rgb(var(--f
 .device-card { box-shadow: 0 30px 70px rgba(0, 0, 0, .38), inset 0 0 0 1px rgba(255, 255, 255, .03); }
 .store-badge {
   display: flex;
-  min-width: 184px;
+  flex-shrink: 0;
+  height: 38px;
   align-items: center;
-  gap: 10px;
-  border-radius: 7px;
+  gap: 6px;
+  border: 1px solid #d9dde3;
+  border-radius: 5px;
   background: #fff;
-  padding: 9px 14px;
+  padding: 4px 9px;
   color: #0a111b;
   line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .08);
 }
-.store-badge span:last-child { display: grid; gap: 4px; }
-.store-badge small { font-size: 10px; font-weight: 700; }
-.store-badge b { font-size: 20px; letter-spacing: -.5px; }
+.store-badge span:last-child { display: grid; gap: 1px; }
+.store-badge small { font-size: 8px; font-weight: 700; }
+.store-badge b { font-size: 16px; letter-spacing: -.5px; }
 ::selection { background: rgb(var(--primary) / .22); }
 .scrollbar-hide { scrollbar-width: none; }
 .scrollbar-hide::-webkit-scrollbar { display: none; }
