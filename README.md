@@ -2,6 +2,8 @@
 
 A production-oriented, responsive recreation of the supplied Figma ad-details page using Next.js App Router, strict TypeScript, Tailwind CSS, and the live Mothmer API.
 
+**Live production deployment:** https://mothmer-ad-details-task.vercel.app
+
 ## Setup
 
 ```bash
