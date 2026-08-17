@@ -10,9 +10,7 @@ export function CTASection({ cta }: { cta: SiteConfig["cta"] }) {
   const { locale } = usePreferences();
 
   return (
-    <section className="footer-night relative overflow-hidden text-white">
-      <div className="footer-stars absolute inset-0" aria-hidden="true" />
-      <div className="footer-wave footer-wave-top absolute inset-x-0 bottom-0" aria-hidden="true" />
+    <section className="relative overflow-hidden text-white">
       <div className="relative mx-auto grid min-h-[740px] max-w-[1580px] items-center gap-16 px-5 py-24 lg:grid-cols-[1.08fr_.92fr] lg:px-10 lg:py-28 xl:gap-28">
         <div className="max-w-[790px] justify-self-start lg:ps-6">
           <span className="inline-flex rounded-full bg-[#30363e] px-7 py-3 text-base font-bold text-[#ff754b]">
@@ -75,9 +73,7 @@ const socialIcons = { facebook: Facebook, instagram: Instagram, youtube: Youtube
 export function Footer({ config }: { config: SiteConfig }) {
   const { locale } = usePreferences();
   return (
-    <footer className="footer-night relative overflow-hidden pb-16 text-white">
-      <div className="footer-stars absolute inset-0" aria-hidden="true" />
-      <div className="footer-wave footer-wave-bottom absolute inset-x-0 top-0" aria-hidden="true" />
+    <footer className="relative overflow-hidden pb-16 text-white">
       <div className="relative mx-auto max-w-[1470px] px-5 pt-24 lg:px-0 lg:pt-32">
         <div className="grid gap-16 lg:grid-cols-[1.25fr_1fr] lg:items-start">
           <BrandBlock config={config} locale={locale} />

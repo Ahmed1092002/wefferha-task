@@ -23,6 +23,7 @@
 html { scroll-behavior: smooth; }
 body { min-height: 100vh; background: rgb(var(--background)); color: rgb(var(--foreground)); }
 .footer-night { background: #080f19; }
+.footer-background-video { opacity: .82; }
 .footer-stars {
   opacity: .32;
   background-image:
@@ -76,3 +77,4 @@ body { min-height: 100vh; background: rgb(var(--background)); color: rgb(var(--f
 .scrollbar-hide::-webkit-scrollbar { display: none; }
 button, a, input, video { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+@media (prefers-reduced-motion: reduce) { .footer-background-video { display: none; } }
