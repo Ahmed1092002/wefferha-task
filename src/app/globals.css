@@ -22,6 +22,13 @@
 * { border-color: rgb(var(--line)); }
 html { scroll-behavior: smooth; }
 body { min-height: 100vh; background: rgb(var(--background)); color: rgb(var(--foreground)); }
+.wave-field {
+  background-image:
+    radial-gradient(ellipse at 25% 50%, rgba(49, 91, 126, .45), transparent 36%),
+    radial-gradient(ellipse at 78% 58%, rgba(50, 86, 112, .4), transparent 34%),
+    repeating-radial-gradient(ellipse at 50% 100%, transparent 0 13px, rgba(111, 151, 181, .16) 14px 15px, transparent 16px 26px);
+  filter: blur(.2px);
+}
 ::selection { background: rgb(var(--primary) / .22); }
 .scrollbar-hide { scrollbar-width: none; }
 .scrollbar-hide::-webkit-scrollbar { display: none; }
