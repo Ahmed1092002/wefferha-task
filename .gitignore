@@ -5,3 +5,5 @@ out
 !.env.example
 *.log
 .vercel
+.pnpm-store
+*.tsbuildinfo
