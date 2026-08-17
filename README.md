@@ -7,9 +7,9 @@ A production-oriented, responsive recreation of the supplied Figma ad-details pa
 ## Setup
 
 ```bash
-pnpm install
+npm install
 cp .env.example .env.local
-pnpm dev
+npm run dev
 ```
 
 Open `http://localhost:3000`. The API URL defaults to `https://mock-api-plum.vercel.app`, so `.env.local` is optional.
@@ -47,8 +47,8 @@ Important sections fail independently. Language and theme preferences persist in
 ## Validation and API-state testing
 
 ```bash
-pnpm lint
-pnpm build
+npm run lint
+npm run build
 ```
 
 The API test controls can be passed to the page and are forwarded to all GET sections:
