@@ -20,7 +20,7 @@ export const ui = {
     previous: "السابق", next: "التالي", theme: "تغيير المظهر", language: "تغيير اللغة", sponsored: "إعلان ممول", noAuth: "سجّل الدخول لتنفيذ هذا الإجراء",
     actionFailed: "تعذر تنفيذ الإجراء. حاول مرة أخرى.", categories: "التصنيفات", login: "دخول", help: "المساعدة", start: "ابدأ الآن",
     advertiserHint: "يفضل مشاهدة الإعلان أولاً لتتمكن من اختيار معلوماتك", playVideo: "تشغيل الفيديو", pauseVideo: "إيقاف الفيديو مؤقتاً", fullscreen: "ملء الشاشة", mute: "كتم الصوت", unmute: "تشغيل الصوت", rewind: "الرجوع ١٠ ثوانٍ", forward: "التقدم ١٠ ثوانٍ",
-    videoUnavailable: "الفيديو غير متاح حالياً. يمكنك مشاهدة صورة الإعلان والمحاولة لاحقاً.",
+    videoUnavailable: "الفيديو غير متاح حالياً. يمكنك مشاهدة صورة الإعلان والمحاولة لاحقاً.", retryVideo: "إعادة المحاولة",
   },
   en: {
     offers: "Influencer answers", search: "Search for a creator...", support: "Support answer", supported: "Answer supported",
@@ -31,6 +31,6 @@ export const ui = {
     previous: "Previous", next: "Next", theme: "Change theme", language: "Change language", sponsored: "Sponsored", noAuth: "Sign in to perform this action",
     actionFailed: "The action failed. Please try again.", categories: "Categories", login: "Login", help: "Help", start: "Start now",
     advertiserHint: "Watch the ad first so you can choose the right information", playVideo: "Play video", pauseVideo: "Pause video", fullscreen: "Enter fullscreen", mute: "Mute", unmute: "Unmute", rewind: "Rewind 10 seconds", forward: "Forward 10 seconds",
-    videoUnavailable: "This video is currently unavailable. You can still view the ad poster and try again later.",
+    videoUnavailable: "This video is currently unavailable. You can still view the ad poster and try again later.", retryVideo: "Retry video",
   },
 } as const;

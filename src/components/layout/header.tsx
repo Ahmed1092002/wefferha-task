@@ -107,7 +107,7 @@ function MobileMenu({ config, locale, onNavigate }: MobileMenuProps) {
 }
 
 export function Header({ config }: { config: SiteConfig }) {
-  const { locale } = usePreferences();
+  const { locale, theme } = usePreferences();
   const t = ui[locale];
   const [open, setOpen] = useState(false);
 
@@ -115,7 +115,7 @@ export function Header({ config }: { config: SiteConfig }) {
     <header className="sticky top-0 z-40 border-b border-line/40 bg-[linear-gradient(105deg,#effff7_0%,#fff9ed_48%,#fbfbff_100%)] backdrop-blur-xl dark:bg-none dark:bg-background/95">
       <div className="mx-auto flex h-[98px] max-w-[1200px] items-center justify-between px-5 lg:px-0">
         <Link href="/" className="flex items-center gap-2" aria-label={config.brand.name}>
-          <BrandLogo className="w-[140px]" priority />
+          <BrandLogo className="w-[140px]" inverse={theme === "dark"} priority />
         </Link>
 
         <DesktopNavigation config={config} locale={locale} />

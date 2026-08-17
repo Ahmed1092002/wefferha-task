@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { AlertCircle, Maximize, Pause, Play, Settings, SkipBack, SkipForward, Volume2, VolumeX } from "lucide-react";
+import { Maximize, Pause, Play, RefreshCw, Settings, SkipBack, SkipForward, Volume2, VolumeX } from "lucide-react";
 import { usePreferences } from "@/components/providers/preferences-provider";
 import { getLocalizedValue, ui } from "@/lib/i18n";
 import { registerView } from "@/lib/api/endpoints";
@@ -73,6 +73,27 @@ export function VideoSection({ ad, actions }: { ad: Ad; actions: ReactNode }) {
     void video.requestFullscreen().catch(() => undefined);
   };
 
+  const retryVideo = () => {
+    const video = videoRef.current;
+    if (!video || playPending.current) return;
+
+    setVideoError(false);
+    setCurrentTime(0);
+    video.load();
+    playPending.current = true;
+    void video
+      .play()
+      .catch((error: unknown) => {
+        if (!(error instanceof DOMException && error.name === "AbortError")) {
+          setVideoError(true);
+          setPlaying(false);
+        }
+      })
+      .finally(() => {
+        playPending.current = false;
+      });
+  };
+
   useEffect(() => {
     const timer = setTimeout(() => {
       if (sent.current) return;
@@ -113,11 +134,15 @@ export function VideoSection({ ad, actions }: { ad: Ad; actions: ReactNode }) {
           {videoError ? (
             <div className="absolute inset-0">
               <Image src={ad.poster} alt={getLocalizedValue(ad.title, locale)} fill sizes="(max-width: 1024px) 100vw, 980px" className="object-cover" />
-              <div className="absolute inset-0 bg-black/55" aria-hidden="true" />
-              <p role="alert" className="absolute inset-x-5 top-1/2 flex -translate-y-1/2 flex-col items-center gap-3 text-center text-sm font-bold text-white sm:text-base">
-                <AlertCircle size={28} aria-hidden="true" />
-                <span className="max-w-md">{t.videoUnavailable}</span>
-              </p>
+              <p role="alert" className="sr-only">{t.videoUnavailable}</p>
+              <button
+                type="button"
+                onClick={retryVideo}
+                className="absolute bottom-5 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-extrabold text-white shadow-[0_10px_28px_rgba(0,0,0,.35)] transition hover:brightness-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                <RefreshCw size={17} aria-hidden="true" />
+                {t.retryVideo}
+              </button>
             </div>
           ) : (
             <button type="button" onClick={togglePlayback} aria-label={playing ? t.pauseVideo : t.playVideo} className="absolute left-1/2 top-1/2 grid size-[72px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-primary text-white shadow-[0_12px_35px_rgba(249,115,22,.4)] transition hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
@@ -130,34 +155,38 @@ export function VideoSection({ ad, actions }: { ad: Ad; actions: ReactNode }) {
           </span>
         </div>
 
-        <div className="mt-4 h-[3px] overflow-hidden rounded-full bg-line" aria-hidden="true">
-          <div className="h-full bg-primary transition-[width]" style={{ width: `${progress}%` }} />
-        </div>
+        {!videoError && (
+          <>
+            <div className="mt-4 h-[3px] overflow-hidden rounded-full bg-line" aria-hidden="true">
+              <div className="h-full bg-primary transition-[width]" style={{ width: `${progress}%` }} />
+            </div>
 
-        <div className="flex min-h-11 flex-wrap items-center justify-between gap-3 py-2 text-xs" dir="ltr">
-          <div className="flex items-center gap-5">
-            <button type="button" onClick={enterFullscreen} disabled={videoError} aria-label={t.fullscreen} className="hover:text-primary disabled:opacity-40">
-              <Maximize size={21} aria-hidden="true" />
-            </button>
-            <span aria-hidden="true" className="opacity-60"><Settings size={21} /></span>
-          </div>
-          <div className="flex items-center gap-3 sm:gap-4">
-            <span className="tabular-nums"><span className="text-primary">{formatMediaTime(currentTime)}</span> / {formatMediaTime(duration)}</span>
-            <button type="button" onClick={toggleMute} disabled={videoError} aria-label={muted ? t.unmute : t.mute} className="hover:text-primary disabled:opacity-40">
-              {muted ? <VolumeX size={19} aria-hidden="true" /> : <Volume2 size={19} aria-hidden="true" />}
-            </button>
-            <button type="button" onClick={() => seekBy(-10)} disabled={videoError} aria-label={t.rewind} className="hover:text-primary disabled:opacity-40"><SkipBack size={20} className="fill-current" aria-hidden="true" /></button>
-            <button type="button" onClick={togglePlayback} disabled={videoError} aria-label={playing ? t.pauseVideo : t.playVideo} className="hover:text-primary disabled:opacity-40">
-              {playing ? <Pause size={20} className="fill-current" aria-hidden="true" /> : <Play size={20} className="fill-current" aria-hidden="true" />}
-            </button>
-            <button type="button" onClick={() => seekBy(10)} disabled={videoError} aria-label={t.forward} className="hover:text-primary disabled:opacity-40"><SkipForward size={20} className="fill-current" aria-hidden="true" /></button>
-          </div>
-        </div>
+            <div className="flex min-h-11 flex-wrap items-center justify-between gap-3 py-2 text-xs" dir="ltr">
+              <div className="flex items-center gap-5">
+                <button type="button" onClick={enterFullscreen} aria-label={t.fullscreen} className="hover:text-primary">
+                  <Maximize size={21} aria-hidden="true" />
+                </button>
+                <span aria-hidden="true" className="opacity-60"><Settings size={21} /></span>
+              </div>
+              <div className="flex items-center gap-3 sm:gap-4">
+                <span className="tabular-nums"><span className="text-primary">{formatMediaTime(currentTime)}</span> / {formatMediaTime(duration)}</span>
+                <button type="button" onClick={toggleMute} aria-label={muted ? t.unmute : t.mute} className="hover:text-primary">
+                  {muted ? <VolumeX size={19} aria-hidden="true" /> : <Volume2 size={19} aria-hidden="true" />}
+                </button>
+                <button type="button" onClick={() => seekBy(-10)} aria-label={t.rewind} className="hover:text-primary"><SkipBack size={20} className="fill-current" aria-hidden="true" /></button>
+                <button type="button" onClick={togglePlayback} aria-label={playing ? t.pauseVideo : t.playVideo} className="hover:text-primary">
+                  {playing ? <Pause size={20} className="fill-current" aria-hidden="true" /> : <Play size={20} className="fill-current" aria-hidden="true" />}
+                </button>
+                <button type="button" onClick={() => seekBy(10)} aria-label={t.forward} className="hover:text-primary"><SkipForward size={20} className="fill-current" aria-hidden="true" /></button>
+              </div>
+            </div>
+          </>
+        )}
       </div>
 
       <div className="mt-7">
         <div className="grid gap-5 xl:grid-cols-[minmax(0,1.25fr)_minmax(460px,.9fr)] xl:items-center">
-          <h1 className="text-start text-2xl font-black leading-tight sm:text-[30px]">{getLocalizedValue(ad.title, locale)} 😍</h1>
+          <h1 className="text-start text-[22px] font-black leading-tight sm:text-2xl xl:text-[30px]">{getLocalizedValue(ad.title, locale)} 😍</h1>
           {actions}
         </div>
         <p className="mt-4 text-start text-[15px] leading-7 text-muted">{getLocalizedValue(ad.description, locale)}</p>
